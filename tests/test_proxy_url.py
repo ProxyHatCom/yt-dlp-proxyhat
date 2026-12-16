@@ -49,7 +49,7 @@ class TestProxyUrl:
 
     def test_socks5_protocol(self):
         url = proxyhat_proxy_url(username="ph-1", password="pw", protocol="socks5", sticky=False)
-        assert url.startswith("socks5://")
+        assert url.startswith("socks5h://")
         assert "@gate.proxyhat.com:1080" in url
 
     def test_credentials_are_url_encoded(self):

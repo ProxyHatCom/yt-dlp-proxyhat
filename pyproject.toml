@@ -35,7 +35,7 @@ classifiers = [
     "Topic :: Internet :: Proxy Servers",
     "Topic :: Multimedia :: Video",
 ]
-dependencies = ["proxyhat>=0.2.0,<0.3"]
+dependencies = ["proxyhat>=0.3.0,<0.4"]
 
 [project.urls]
 Homepage = "https://proxyhat.com"
