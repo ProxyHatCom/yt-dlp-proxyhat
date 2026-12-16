@@ -13,7 +13,7 @@ Download videos with [yt-dlp](https://github.com/yt-dlp/yt-dlp) through [ProxyHa
 
 ## Why
 
-Lots of videos are geo-restricted — available in one country and blocked everywhere else. yt-dlp can route through a proxy, but only if you have a residential exit IP in the right place. This package plugs ProxyHat's residential IPs (50M+ across 148+ countries) into yt-dlp's first-class `proxy` option: pick a `country` and the whole download — manifest and every fragment — comes from a real residential IP there, so the site serves the video instead of a geo-block. No fork, no boilerplate.
+Lots of videos are geo-restricted — available in one country and blocked everywhere else. yt-dlp can route through a proxy, but only if you have a residential exit IP in the right place. This package plugs ProxyHat's residential IPs (50M+ across 195+ countries) into yt-dlp's first-class `proxy` option: pick a `country` and the whole download — manifest and every fragment — comes from a real residential IP there, so the site serves the video instead of a geo-block. No fork, no boilerplate.
 
 ## Install
 
@@ -89,7 +89,7 @@ ProxyHatYoutubeDL(
     protocol="http",     # or "socks5"
     country="us",        # ISO code or "any" (default) — set this to unblock geo-locked video
     region="california",
-    city="new_york",
+    city="los_angeles",
     filter="high",       # AI IP-quality tier
     sticky="30m",        # session lifetime (default); sticky=False rotates per run
     auto_init=False,     # any extra kwarg is forwarded to yt_dlp.YoutubeDL
@@ -127,6 +127,14 @@ Set a custom lifetime with `sticky="2h"`.
 ## How it works
 
 `proxyhat_proxy_url(...)` resolves your gateway credentials (via the official [`proxyhat`](https://pypi.org/project/proxyhat/) SDK — an API key auto-picks an active sub-user, or pass `username`/`password`), then builds the proxy URL: the host is the ProxyHat gateway (`gate.proxyhat.com:8080`, or `:1080` for SOCKS5) and the username carries ProxyHat's targeting grammar (`<user>-country-us-sid-<id>-ttl-30m`). `proxyhat_ydl_opts(...)` drops that URL into yt-dlp's `proxy` params key (merging your `base` options); `ProxyHatYoutubeDL` is a thin `yt_dlp.YoutubeDL` subclass that does it for you (yt-dlp is imported lazily, so importing this package is cheap and needs no yt-dlp install). A sticky username (with a session id) pins one residential IP for the download; a rotating one (no session id) makes the gateway hand out a fresh IP on the next connection.
+
+## Parallel use
+
+A sticky `sid` pins one exit IP, and one `sid` saturates at roughly 4-5 parallel tunnels — past that the gateway starts refusing connections. Each `proxyhat_ydl_opts(...)` call mints its own `sid`, so run parallel downloads with their own options (one `sid` per worker) rather than sharing one across many concurrent yt-dlp processes. Pass `sticky=False` to rotate per connection.
+
+## Docs
+
+Full gateway reference (username grammar, ports, sticky vs rotating, city needs region): <https://docs.proxyhat.com/connecting>. Agent-oriented notes: [AGENTS.md](AGENTS.md).
 
 ## License
 
