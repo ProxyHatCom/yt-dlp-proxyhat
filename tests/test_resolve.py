@@ -34,8 +34,8 @@ class TestApiKeyResolution:
             monkeypatch,
             [
                 sub_user(uuid="s", proxy_username="susp", suspended_at="2026-01-01"),
-                sub_user(uuid="x", proxy_username="x", traffic_limit=100, used_traffic=100),
-                sub_user(uuid="ok", proxy_username="ok", traffic_limit=100, used_traffic=1),
+                sub_user(uuid="x", proxy_username="x", is_traffic_limited=True, traffic_limit=100, used_traffic=100),
+                sub_user(uuid="ok", proxy_username="ok", is_traffic_limited=True, traffic_limit=100, used_traffic=1),
             ],
         )
         assert resolve_credentials(api_key="ph_key") == ("ok", "pw")
@@ -55,6 +55,6 @@ class TestApiKeyResolution:
         assert resolve_credentials() == ("good", "secret")
 
     def test_raises_when_none_usable(self, monkeypatch):
-        patch_sdk(monkeypatch, [sub_user(traffic_limit=100, used_traffic=100)])
+        patch_sdk(monkeypatch, [sub_user(is_traffic_limited=True, traffic_limit=100, used_traffic=100)])
         with pytest.raises(ProxyHatConfigError):
             resolve_credentials(api_key="ph_key")

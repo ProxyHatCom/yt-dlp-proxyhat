@@ -26,7 +26,7 @@ from typing import TYPE_CHECKING, Any
 
 from proxyhat import build_connection_url
 
-from yt_dlp_proxyhat._resolve import resolve_credentials
+from yt_dlp_proxyhat._resolve import require_region_for_city, resolve_credentials
 
 if TYPE_CHECKING:
     from yt_dlp import YoutubeDL
@@ -81,6 +81,7 @@ def proxyhat_proxy_url(
         password=password,
         sub_user=sub_user,
     )
+    require_region_for_city(region, city)
     return build_connection_url(
         username=user,
         password=pw,
