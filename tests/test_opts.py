@@ -31,7 +31,7 @@ class TestYdlOpts:
 
     def test_socks5(self):
         opts = proxyhat_ydl_opts(username="ph-1", password="pw", protocol="socks5", sticky=False)
-        assert opts["proxy"].startswith("socks5://")
+        assert opts["proxy"].startswith("socks5h://")
 
     def test_base_opts_pass_through(self):
         base = {"format": "bestvideo+bestaudio", "geo_bypass": True}
