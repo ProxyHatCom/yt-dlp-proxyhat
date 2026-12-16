@@ -3,7 +3,7 @@
 yt-dlp option builder (`proxyhat_ydl_opts`) routing downloads through ProxyHat.
 
 - Package: `yt-dlp-proxyhat` (import `yt_dlp_proxyhat`), Python, source in `src/yt_dlp_proxyhat/`.
-- Gateway: `gate.proxyhat.com` - HTTP proxy on port 8080, SOCKS5 on 1080 (use `socks5h`, DNS resolved at the gateway).
+- Gateway: `gate.proxyhat.com` - HTTP proxy on port 8080, SOCKS5 on 1080 (use socks5h:// where the client supports it (Chromium/Playwright/Puppeteer don't — use http://)).
 - Session default: sticky 30m per options set.
 
 ## Config
