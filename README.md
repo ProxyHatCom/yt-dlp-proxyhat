@@ -13,7 +13,7 @@ Download videos with [yt-dlp](https://github.com/yt-dlp/yt-dlp) through [ProxyHa
 
 ## Why
 
-Lots of videos are geo-restricted — available in one country and blocked everywhere else. yt-dlp can route through a proxy, but only if you have a residential exit IP in the right place. This package plugs ProxyHat's residential IPs (50M+ across 195+ countries) into yt-dlp's first-class `proxy` option: pick a `country` and the whole download — manifest and every fragment — comes from a real residential IP there, so the site serves the video instead of a geo-block. No fork, no boilerplate.
+Lots of videos are geo-restricted — available in one country and blocked everywhere else. yt-dlp can route through a proxy, but only if you have a residential exit IP in the right place. This package plugs ProxyHat's residential IPs (50M+ across 150+ countries) into yt-dlp's first-class `proxy` option: pick a `country` and the whole download — manifest and every fragment — comes from a real residential IP there, so the site serves the video instead of a geo-block. No fork, no boilerplate.
 
 ## Install
 
